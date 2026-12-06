@@ -7,6 +7,11 @@ preview describe the original design phase. Use the [documentation index](README
 [current project status](PROJECT_REFERENCE.md) and [launch checklist](LAUNCH_CHECKLIST.md)
 for the complete current handoff.
 
+## Homepage review follow-up ? 6 December 2026
+
+- Ask Timber Acoustics for approved footage for **Our Approach**. A landscape close-up of Timber?s workshop, materials, or an installation would work well. Replace the temporary woodworking clip and its poster once Timber supplies the footage.
+- Temporary clip: [Mastering Woodwork: A Carpenter?s Craft by Yusif Jalil](https://www.pexels.com/video/mastering-woodwork-a-carpenter-s-craft-18366463/), used under the [Pexels license](https://www.pexels.com/license/).
+
 ## Confirmed in this conversation
 
 - Develop this React frontend properly for review. Leave Shopify integration architecture ready; there is no store connection or checkout verification yet.

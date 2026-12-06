@@ -1,18 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
-import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ChevronRight, Pause, Play } from "lucide-react";
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
 import { imageFallback } from "@/lib/image-fallback";
-import { HomeAcousticStudy } from "./HomeAcousticStudy";
 import { HomeArtists } from "./HomeArtists";
 import { HomeHero } from "./HomeHero";
+import { HomeVideo } from "./HomeVideo";
 import { useHomeScroll } from "./use-home-scroll";
 import {
   expertAdvice,
   homeClients,
   homePhoto,
   homeRange,
-  homeReviews,
   homeSpaces,
   latestProducts,
   timberStore,
@@ -41,37 +40,72 @@ function OurRange() {
           </Link>
         </div>
         <div className="timber-home-range-grid">
-          {homeRange.map((item) => {
-            const card = (
-              <>
-                <HomeImage image={item.image} />
-                <h3>
-                  {item.name}
-                  <ArrowUpRight size={22} aria-hidden="true" />
-                </h3>
-              </>
-            );
-            return "slug" in item ? (
-              <Link
-                key={item.image}
-                to="/products/$slug"
-                params={{ slug: item.slug }}
-                data-image={item.image}
-                data-home-reveal=""
-              >
-                {card}
-              </Link>
-            ) : (
-              <a
-                key={item.image}
-                href={`/products?family=${item.family}`}
-                data-image={item.image}
-                data-home-reveal=""
-              >
-                {card}
-              </a>
-            );
-          })}
+          {homeRange.map((item) => (
+            <Link
+              key={item.image}
+              to="/products"
+              search={"range" in item ? { range: item.range } : { family: item.family }}
+              data-home-reveal=""
+            >
+              <HomeImage image={`range/${item.image}`} />
+              <h3>
+                {item.name}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </h3>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PanelsVideo() {
+  return (
+    <section className="timber-home-panels" aria-labelledby="home-panels-title">
+      <HomeVideo clip="panels" label="acoustic panels" />
+      <div className="timber-home-shell timber-home-panels-copy">
+        <h2 id="home-panels-title">Acoustic panels for offices and homes</h2>
+        <p>Bring quieter, clearer sound to living rooms, workspaces, studios and home theatres.</p>
+        <Link
+          className="timber-home-button"
+          to="/products/$slug"
+          params={{ slug: "timberslat-panels" }}
+        >
+          Shop now
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function OurApproach() {
+  return (
+    <section
+      className="timber-home-chapter timber-home-approach"
+      aria-labelledby="home-approach-title"
+    >
+      <div className="timber-home-shell">
+        <div className="timber-home-chapter-heading" data-home-reveal="">
+          <div>
+            <p className="timber-home-eyebrow">Our approach</p>
+            <h2 id="home-approach-title">
+              Acoustics, materials and <em>design.</em>
+            </h2>
+          </div>
+        </div>
+        <div className="timber-home-approach-layout">
+          <HomeVideo clip="workshop" label="woodworking" />
+          <div data-home-reveal="">
+            <p>
+              Good acoustics starts with understanding the room. We bring together absorption,
+              diffusion and bass control to help you hear more clearly and feel more at ease.
+            </p>
+            <p>Thoughtful treatment. Honest materials. A finish that belongs in your space.</p>
+            <Link to="/story">
+              Our philosophy <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -123,7 +157,7 @@ function Spaces() {
             Made for <em>your room.</em>
           </h2>
         </div>
-        <div className="timber-home-space-grid">
+        <div className="timber-home-space-grid" data-lenis-prevent-horizontal>
           {homeSpaces.map((space) => (
             <a key={space.path} href={`${timberStore}/pages/${space.path}`} data-home-reveal="">
               <HomeImage image={space.image} />
@@ -139,31 +173,49 @@ function Spaces() {
   );
 }
 
-function CustomerTrust() {
+function CustomerTrust({ reduced }: { reduced: boolean }) {
+  const [paused, setPaused] = useState(false);
+
   return (
     <section className="timber-home-chapter timber-home-trust" aria-labelledby="home-trust-title">
       <div className="timber-home-shell">
-        <div className="timber-home-chapter-heading" data-home-reveal="">
-          <h2 id="home-trust-title">
-            Brands that <em>trust us.</em>
-          </h2>
+        <div className="timber-home-trust-heading">
+          <h2 id="home-trust-title">Trusted By Professionals</h2>
+          {!reduced && (
+            <button
+              className="timber-home-logo-control"
+              type="button"
+              aria-label={paused ? "Play brand carousel" : "Pause brand carousel"}
+              onClick={() => setPaused(!paused)}
+            >
+              {paused ? (
+                <Play size={15} aria-hidden="true" />
+              ) : (
+                <Pause size={15} aria-hidden="true" />
+              )}
+            </button>
+          )}
         </div>
-        <ul className="timber-home-logos">
-          {homeClients.map((client) => (
-            <li key={client.name} data-home-reveal="">
-              <HomeImage image={client.image} alt={client.name} />
-            </li>
-          ))}
-        </ul>
-        <div className="timber-home-reviews" role="group" aria-label="Customer reviews">
-          {homeReviews.map(({ author, quote }) => (
-            <figure key={author} data-home-reveal="">
-              <blockquote>
-                <p>“{quote}”</p>
-              </blockquote>
-              <figcaption>{author}</figcaption>
-            </figure>
-          ))}
+        <div
+          className="timber-home-logo-viewport"
+          data-paused={paused}
+          data-lenis-prevent-horizontal
+        >
+          <div className="timber-home-logo-track">
+            {[false, true].map((duplicate) => (
+              <ul className="timber-home-logos" key={String(duplicate)} aria-hidden={duplicate}>
+                {homeClients.map(({ name, image }) => (
+                  <li key={image}>
+                    <img
+                      src={homePhoto(`brands/${image}`)}
+                      alt={duplicate ? "" : name}
+                      decoding="async"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -205,11 +257,12 @@ export function HomeExperience() {
     <div className="timber-home" ref={page}>
       <HomeHero />
       <OurRange />
-      <HomeAcousticStudy />
+      <PanelsVideo />
       <LatestAdditions />
       <Spaces />
       <HomeArtists reducedMotion={reduced} />
-      <CustomerTrust />
+      <CustomerTrust reduced={reduced} />
+      <OurApproach />
       <section
         className="timber-home-chapter timber-home-contact"
         aria-labelledby="home-contact-title"

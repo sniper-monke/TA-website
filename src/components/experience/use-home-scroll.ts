@@ -9,7 +9,6 @@ export function useHomeScroll(page: RefObject<HTMLDivElement | null>, reduced: b
     if (reduced || !root || typeof ResizeObserver === "undefined") return;
 
     const hero = root.querySelector<HTMLElement>(".timber-home-hero");
-    const wave = root.querySelector<HTMLElement>(".timber-home-signal");
     const tiles = Array.from(
       root.querySelectorAll<HTMLElement>(".timber-home-range-grid a, .timber-home-space-grid a"),
     );
@@ -25,7 +24,6 @@ export function useHomeScroll(page: RefObject<HTMLDivElement | null>, reduced: b
       frame = 0;
       const viewport = window.innerHeight;
       const heroBounds = hero?.getBoundingClientRect();
-      const waveTop = wave?.getBoundingClientRect().top;
       // Read the layout before writing any transforms for this frame.
       const shifts = tiles.map((tile, index) => {
         const bounds = tile.getBoundingClientRect();
@@ -38,10 +36,6 @@ export function useHomeScroll(page: RefObject<HTMLDivElement | null>, reduced: b
       if (heroBounds?.height) {
         const exit = clamp(-heroBounds.top / (heroBounds.height * 0.82), 0, 1);
         hero?.style.setProperty("--home-hero-exit", exit.toFixed(3));
-      }
-      if (typeof waveTop === "number") {
-        const reveal = clamp((viewport * 0.87 - waveTop) / (viewport * 0.47), 0, 1);
-        wave?.style.setProperty("--home-wave-reveal", reveal.toFixed(3));
       }
       tiles.forEach((tile, index) => {
         tile.style.setProperty("--home-photo-drift", `${shifts[index]!.toFixed(2)}px`);
@@ -67,7 +61,6 @@ export function useHomeScroll(page: RefObject<HTMLDivElement | null>, reduced: b
       window.removeEventListener("resize", queue);
       delete root.dataset["homeScroll"];
       hero?.style.removeProperty("--home-hero-exit");
-      wave?.style.removeProperty("--home-wave-reveal");
       tiles.forEach((tile) => tile.style.removeProperty("--home-photo-drift"));
     };
   }, [page, reduced]);

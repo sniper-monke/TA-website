@@ -1,0 +1,393 @@
+.ta-shop-all {
+  --shop-ink: #153a54;
+  --shop-paper: #f8f4ee;
+  --shop-line: #153a5430;
+  padding-top: 88px;
+  color: var(--shop-ink);
+  background: var(--shop-paper);
+}
+
+.ta-shop-all-shell {
+  width: min(94%, 86rem);
+  margin-inline: auto;
+}
+
+.ta-shop-all-catalogue {
+  position: relative;
+  padding-block: clamp(1.15rem, 2.5vw, 2.4rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.ta-experience .ta-shop-all h1 {
+  margin: 0 0 clamp(0.55rem, 1.2vw, 1.15rem);
+  font:
+    800 clamp(2.35rem, 4.6vw, 4.25rem) / 1 Raleway,
+    sans-serif;
+  letter-spacing: -0.065em;
+}
+
+.ta-shop-all h1 em {
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+}
+
+.ta-shop-all-toolbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  padding-block: 0.35rem;
+  border-block: 1px solid var(--shop-line);
+}
+
+.ta-experience .ta-shop-all-categories,
+.ta-shop-all-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.8rem;
+}
+
+.ta-shop-all-categories > a,
+.ta-shop-all-more-categories summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  color: inherit;
+  font-size: 0.86rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.ta-shop-all :is(button, input, select, a, summary):focus-visible {
+  outline: 2px solid var(--shop-ink);
+  outline-offset: 2px;
+}
+
+.ta-shop-all-categories a:hover,
+.ta-shop-all-categories a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.ta-shop-all-more-categories {
+  position: relative;
+}
+
+.ta-shop-all :is(.ta-shop-all-more-categories, .ta-shop-all-price) summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.ta-shop-all :is(.ta-shop-all-more-categories, .ta-shop-all-price) summary::-webkit-details-marker {
+  display: none;
+}
+
+.ta-shop-all details[open] > summary svg {
+  rotate: 180deg;
+}
+
+.ta-shop-all-more-categories > div {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: grid;
+  width: max-content;
+  min-width: 10rem;
+  padding: 0.35rem;
+  border: 1px solid var(--shop-line);
+  border-radius: 0.35rem;
+  background: #fffdf9;
+  box-shadow: 0 0.6rem 1.4rem #153a5419;
+}
+
+.ta-shop-all-more-categories > div a {
+  padding: 0.65rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.ta-shop-all-category-select {
+  display: none;
+}
+
+.ta-shop-all-controls {
+  flex: none;
+  gap: 0.35rem;
+}
+
+.ta-shop-all :is(.ta-shop-all-category-select, .ta-shop-all-sort, .ta-shop-all-search) {
+  position: relative;
+  min-width: 0;
+}
+
+.ta-shop-all :is(.ta-shop-all-category-select, .ta-shop-all-sort, .ta-shop-all-search) > svg {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.ta-shop-all :is(.ta-shop-all-category-select, .ta-shop-all-sort) select,
+.ta-shop-all-filter-button,
+.ta-shop-all-search input {
+  min-height: 44px;
+  color: inherit;
+  border: 1px solid var(--shop-line);
+  border-radius: 0.3rem;
+  background: #fffdf9;
+  font: inherit;
+  font-size: 0.88rem;
+  letter-spacing: normal;
+}
+
+.ta-shop-all :is(.ta-shop-all-category-select, .ta-shop-all-sort) select {
+  width: 100%;
+  appearance: none;
+  padding-inline: 0.55rem 1.7rem;
+}
+
+.ta-shop-all-filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding-inline: 0.65rem;
+  white-space: nowrap;
+}
+
+.ta-shop-all-filter-button[aria-expanded="true"],
+.ta-shop-all-filter-button:hover {
+  background: #eadfce;
+}
+
+.ta-shop-all-filters {
+  max-width: 26rem;
+  margin: 0.45rem 0 0 auto;
+  padding: 0.8rem;
+  border: 1px solid var(--shop-line);
+  border-radius: 0.35rem;
+  background: #fffdf9;
+}
+
+.ta-shop-all-search {
+  display: block;
+}
+
+.ta-shop-all-search input {
+  width: 100%;
+  padding-inline: 2.15rem 0.5rem;
+}
+
+.ta-shop-all .ta-shop-all-search > svg {
+  right: auto;
+  left: 0.65rem;
+}
+
+.ta-shop-all-price {
+  margin-top: 0.4rem;
+  border-block: 1px solid var(--shop-line);
+}
+
+.ta-shop-all-price summary,
+.ta-shop-all-filter-actions,
+.ta-shop-all-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.65rem;
+}
+
+.ta-shop-all-price summary {
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.ta-shop-all-price p {
+  margin: 0 0 0.55rem;
+  font-size: 0.85rem;
+}
+
+.ta-shop-all-filter-actions button,
+.ta-shop-all-summary > a,
+.ta-shop-all-message :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.ta-shop-all-filter-actions button:disabled {
+  opacity: 0.45;
+}
+
+.ta-shop-all-summary {
+  padding-block: clamp(0.8rem, 2vw, 1.6rem) 0.35rem;
+}
+
+.ta-shop-all .ta-shop-all-summary p,
+.ta-shop-all-more p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.ta-experience .ta-shop-all :is(.ta-shop-all-summary, .ta-shop-all-advice) h2 {
+  margin: 0;
+  font:
+    750 clamp(1.12rem, 2.4vw, 1.7rem) / 1.15 Raleway,
+    sans-serif;
+}
+
+.ta-experience .ta-shop-all .ta-shop-all-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.6vw, 1.5rem);
+}
+
+.ta-experience .ta-shop-all .ta-shop-all-preview-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ta-shop-all-preview-grid img {
+  aspect-ratio: 1.35;
+}
+
+.ta-shop-all-previews > section + section {
+  margin-top: clamp(1.1rem, 2.3vw, 2rem);
+  border-top: 1px solid var(--shop-line);
+}
+
+.ta-shop-all-grid [data-testid^="product-card-"] {
+  height: 100%;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--shop-line);
+}
+
+.ta-shop-all-grid img {
+  aspect-ratio: 1.13;
+}
+
+.ta-shop-all .ta-shop-all-grid .ta-catalogue-card-caption {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+}
+
+.ta-shop-all-grid .ta-catalogue-card-caption > p {
+  margin: 0;
+  padding: 0;
+  font-weight: 650;
+}
+
+.ta-shop-all .ta-shop-all-grid .ta-catalogue-card-caption h3 {
+  overflow-wrap: anywhere;
+  margin: 0;
+  font:
+    700 clamp(0.85rem, 1.25vw, 1.1rem) / 1.24 Raleway,
+    sans-serif;
+}
+
+.ta-shop-all-grid .label-quiet {
+  margin-bottom: 0.2rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+}
+
+.ta-shop-all-message,
+.ta-shop-all-more {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding-block: 1.35rem;
+  text-align: center;
+}
+
+.ta-shop-all-more :is(button, a),
+.ta-shop-all-advice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--shop-ink);
+  border-radius: 0.3rem;
+  font-weight: 700;
+}
+
+.ta-shop-all-more :is(button, a):hover,
+.ta-shop-all-advice a:hover {
+  color: white;
+  background: var(--shop-ink);
+}
+
+.ta-shop-all-advice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+  padding: 0.9rem;
+  border-radius: 0.3rem;
+  background: #eadfce;
+}
+
+@media (max-width: 960px) {
+  .ta-experience .ta-shop-all-categories {
+    display: none;
+  }
+
+  .ta-shop-all-category-select {
+    display: block;
+    flex: 1;
+    max-width: 19rem;
+  }
+
+  .ta-experience .ta-shop-all .ta-shop-all-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .ta-shop-all {
+    padding-top: 72px;
+  }
+
+  .ta-experience .ta-shop-all .ta-shop-all-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ta-experience .ta-shop-all .ta-shop-all-preview-grid {
+    grid-template-columns: unset;
+    grid-auto-flow: column;
+    grid-auto-columns: 43%;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 0.15rem 0.15rem 0.55rem;
+    scrollbar-width: thin;
+  }
+
+  .ta-shop-all-preview-grid > a {
+    scroll-snap-align: start;
+  }
+
+  .ta-shop-all-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .ta-shop-all-category-select,
+  .ta-shop-all-controls {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .ta-shop-all-sort {
+    flex: 1;
+  }
+}

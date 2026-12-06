@@ -1,40 +1,16 @@
 export const timberStore = "https://www.timberacoustics.com";
 export const expertAdvice = `${timberStore}/pages/contact`;
 
-export const homeSeries = [
-  {
-    id: "absorption",
-    name: "Absorption",
-    product: "TimberSlat Panels",
-    image: "slat",
-    slug: "timberslat-panels",
-  },
-  {
-    id: "diffusion",
-    name: "Diffusion",
-    product: "Skyline Sound Diffuser",
-    image: "skyline",
-    slug: "timber-acoustics®-skyline-sound-diffuser-sound-diffusion-pine-wood-noise-reduction-and-acoustic-room-treatment-single-60-x-60-x-12-cm-sheesham",
-  },
-  {
-    id: "art",
-    name: "Art",
-    product: "Printed Acoustic Wall Panels",
-    image: "art",
-    slug: "printed-acoustic-wall-panels-set-of-3",
-  },
-] as const;
-
-export type HomeSeriesId = (typeof homeSeries)[number]["id"];
+export type HomeSeriesId = "absorption" | "diffusion" | "art";
 
 export const homeRange = [
-  { name: "Absorption panels", image: "absorption", family: "absorption" },
-  { name: "Wood diffusers", image: "skyline", family: "diffusion" },
-  { name: "Acoustic art", image: "art", slug: homeSeries[2].slug },
-  { name: "TimberSlat", image: "slat", family: "timberslat" },
-  { name: "Bass traps", image: "bass", family: "bass-traps" },
-  { name: "Room kits", image: "kit", family: "room-kits" },
-  { name: "Studio furniture", image: "rack", family: "racks-and-tables" },
+  { name: "Absorption panels", image: "absorption-panels", family: "absorption" },
+  { name: "Wood diffusers", image: "wood-diffusers", family: "diffusion" },
+  { name: "Acoustic art", image: "acoustic-art", range: "acoustic-art" },
+  { name: "Studio accessories", image: "studio-accessories", range: "studio-accessories" },
+  { name: "Bass traps", image: "bass-traps", family: "bass-traps" },
+  { name: "Room kits", image: "room-kits", family: "room-kits" },
+  { name: "Studio furniture", image: "studio-furniture", family: "racks-and-tables" },
 ] as const;
 
 export const latestProducts = [
@@ -62,16 +38,26 @@ export const homeSpaces = [
 ];
 
 export const homeClients = [
-  { name: "Amazon", image: "client-amazon" },
-  { name: "WeWork", image: "client-wework" },
-  { name: "Zee Studios", image: "client-zee-studios" },
-  { name: "ROCKWOOL", image: "client-rockwool" },
-  { name: "Policybazaar", image: "client-policybazaar" },
-];
-
-export const homeReviews = [
-  { author: "Ankita", quote: "Instantly improved the sound of my studio." },
-  { author: "Saddam", quote: "These really do make a difference" },
+  { name: "Amazon", image: "amazon" },
+  { name: "Flipkart", image: "flipkart" },
+  { name: "WeWork", image: "wework" },
+  { name: "Tata", image: "tata" },
+  { name: "ROCKWOOL", image: "rockwool" },
+  { name: "IKEA", image: "ikea" },
+  { name: "Policybazaar", image: "policybazaar" },
+  { name: "Larsen & Toubro", image: "larsen-and-toubro" },
+  { name: "HCL", image: "hcl" },
+  { name: "Thales", image: "thales" },
+  { name: "British High Commission New Delhi", image: "british-high-commission" },
+  { name: "Haryana Police", image: "haryana-police" },
+  { name: "Ebco", image: "ebco" },
+  { name: "Circle", image: "circle" },
+  { name: "Delhi Sound Store", image: "delhi-sound-store" },
+  { name: "TT Consultants", image: "tt-consultants" },
+  { name: "Hughes Precision", image: "hughes-precision" },
+  { name: "First Oil & Gas Services", image: "first-oil-and-gas" },
+  { name: "LILA", image: "lila" },
+  { name: "o2h Technology", image: "o2h-technology" },
 ];
 
 export const homePhoto = (image: string) => `/images/home/${image}.webp`;

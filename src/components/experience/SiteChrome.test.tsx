@@ -4,18 +4,24 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { SiteHeader } from "./SiteChrome";
 
 vi.mock("@tanstack/react-router", () => ({
-  Link: ({ to, children, ...props }: { to: string; children: ReactNode }) => (
-    <a href={to} {...props}>
+  Link: ({
+    to,
+    children,
+    search,
+    ...props
+  }: {
+    to: string;
+    children: ReactNode;
+    search?: { family?: string };
+  }) => (
+    <a href={search?.family ? `${to}?family=${search.family}` : to} {...props}>
       {children}
     </a>
   ),
-  useLocation: ({ select }: { select: (location: { pathname: string }) => string }) =>
-    select({ pathname: "/products" }),
+  useLocation: ({ select }: { select: (location: { pathname: string; href: string }) => string }) =>
+    select({ pathname: "/products", href: "/products" }),
 }));
 vi.mock("@/reference/context/BasketContext", () => ({ useBasket: () => ({ count: 3 }) }));
-vi.mock("@/hooks/use-catalogue", () => ({
-  useCatalogue: () => ({ data: { families: [{ slug: "diffusion", name: "Diffusion" }] } }),
-}));
 afterEach(cleanup);
 
 describe("Mobile navigation", () => {
@@ -40,11 +46,12 @@ describe("Mobile navigation", () => {
     render(<SiteHeader />);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     const menu = screen.getByRole("navigation", { name: "Mobile" });
-    expect(within(menu).getByRole("link", { name: "01 Acoustic products" })).toHaveAttribute(
+    fireEvent.click(within(menu).getByText("Products", { exact: true }));
+    expect(within(menu).getByRole("link", { name: "Shop all products" })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    const category = within(menu).getByRole("link", { name: "Diffusion" });
+    const category = within(menu).getByRole("link", { name: "Diffusers" });
     category.addEventListener("click", (event) => event.preventDefault());
     fireEvent.click(category);
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());

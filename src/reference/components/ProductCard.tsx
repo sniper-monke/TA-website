@@ -1,38 +1,52 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment -- Adapted from the reference JavaScript. */
-// @ts-nocheck
-import { Link } from "@/reference/router";
-import { Reveal } from "@/reference/components/Reveal";
-import { formatPrice } from "@/reference/lib/api";
-import { mediaUrl } from "@/reference/lib/api";
+import { Link } from "@tanstack/react-router";
+import previewImages from "@/data/shop-preview-images.json";
+import type { CatalogueProduct } from "@/hooks/use-catalogue";
 import { imageFallback } from "@/lib/image-fallback";
+import { money } from "@/lib/storefront";
 
-const ProductCard = ({ product: p, familyName, index = 0 }) => (
-  <Reveal delay={(index % 3) * 0.08}>
-    <Link to={`/products/${p.slug}`} data-testid={`product-card-${p.slug}`} className="group block">
+const importedPreviews: Record<string, string> = previewImages;
+
+export default function ProductCard({
+  product,
+  familyName,
+  priority = false,
+}: {
+  product: CatalogueProduct;
+  familyName: string;
+  priority?: boolean;
+}) {
+  const currency = "currency" in product ? product.currency : undefined;
+  const preview =
+    "source" in product && product.source === "csv" ? importedPreviews[product.slug] : undefined;
+  return (
+    <Link
+      to="/products/$slug"
+      params={{ slug: product.slug }}
+      data-testid={`product-card-${product.slug}`}
+      className="group block"
+    >
       <div className="relative overflow-hidden rounded-md bg-timber-sand">
         <img
-          src={mediaUrl(p.gallery[0])}
-          alt={p.name}
-          loading="lazy"
+          src={preview || product.gallery[0] || "/images/image-unavailable.svg"}
+          alt={product.name}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
           onError={imageFallback}
           className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-timber-ink/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       </div>
       <div className="ta-catalogue-card-caption mt-5 flex items-start justify-between gap-4">
         <div>
-          <p className="label-quiet">{familyName}</p>
-          <h3 className="mt-1.5 font-display text-xl font-light tracking-tight text-timber-ink transition-colors duration-300 group-hover:text-timber-orange">
-            {p.name}
+          {familyName && <p className="label-quiet">{familyName}</p>}
+          <h3 className="mt-1.5 text-timber-ink transition-colors duration-300 group-hover:text-timber-orange">
+            {product.name}
           </h3>
         </div>
-        <p className="pt-4 text-sm font-normal text-timber-ink/70">
-          {p.source === "shopify" ? "From " : ""}
-          {formatPrice(p.price, p.currency)}
+        <p className="text-sm text-timber-ink/70">
+          {"source" in product && product.source === "shopify" ? "From " : ""}
+          {money(product.price, currency)}
         </p>
       </div>
     </Link>
-  </Reveal>
-);
-
-export default ProductCard;
+  );
+}
