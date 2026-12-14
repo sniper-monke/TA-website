@@ -3,34 +3,6 @@ export const expertAdvice = `${timberStore}/pages/contact`;
 
 export type HomeSeriesId = "absorption" | "diffusion" | "art";
 
-export const homeRange = [
-  { name: "Absorption panels", image: "absorption-panels", family: "absorption" },
-  { name: "Wood diffusers", image: "wood-diffusers", family: "diffusion" },
-  { name: "Acoustic art", image: "acoustic-art", range: "acoustic-art" },
-  { name: "Studio accessories", image: "studio-accessories", range: "studio-accessories" },
-  { name: "Bass traps", image: "bass-traps", family: "bass-traps" },
-  { name: "Room kits", image: "room-kits", family: "room-kits" },
-  { name: "Studio furniture", image: "studio-furniture", family: "racks-and-tables" },
-] as const;
-
-export const latestProducts = [
-  {
-    name: "TimberSlat Soffit Bass Traps",
-    image: "bass-natural",
-    slug: "low-frequency-absorption-timberslat-soffit-bass-traps",
-  },
-  {
-    name: "AcousTiles",
-    image: "tiles",
-    slug: "acoustiles-acoustic-wall-tiles-sound-absorbing-echo-reduction-wall-panels-for-home-living-room-bedroom-office-commercial-spaces-1-x-1-set-of-8",
-  },
-  {
-    name: "Starlit Acoustic Panel",
-    image: "starlit",
-    slug: "starlit-acoustic-panel-starry-sky-acoustic-ceiling-cloud-wall-panel",
-  },
-];
-
 export const homeSpaces = [
   { name: "Music studios", image: "studio", path: "music-studio" },
   { name: "Listening rooms", image: "listening", path: "2-channel-listening-room" },

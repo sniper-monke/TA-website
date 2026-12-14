@@ -31,6 +31,13 @@
   --ta-rust-strong: #a4532d;
   --ta-teal: #248082;
   --ta-rule: rgba(21, 58, 84, 0.2);
+  --ta-card-radius: 0.875rem;
+  --ta-media-radius: 0.625rem;
+  --ta-control-radius: 0.45rem;
+  --ta-action: #f3a228;
+  --ta-focus: #245e68;
+  --ta-feedback: 150ms ease-out;
+  --ta-expand: 230ms cubic-bezier(0.22, 1, 0.36, 1);
   --timber-paper: var(--ta-paper);
   --timber-rule: var(--ta-rule);
   --background: var(--ta-paper);

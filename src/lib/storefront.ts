@@ -25,7 +25,13 @@ export type StoreProduct = {
   featured: boolean;
   sample: boolean;
   source: "shopify" | "csv";
-  options: { name: string; values: string[] }[];
+  availableForSale?: boolean;
+  seo?: { title: string | null; description: string | null };
+  options: {
+    name: string;
+    values: string[];
+    swatches?: Record<string, { color?: string; image?: string }>;
+  }[];
   variants: StoreVariant[];
   specifications: { name: string; value: string }[];
   downloads: { title: string; url: string }[];

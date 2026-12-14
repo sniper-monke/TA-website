@@ -12,7 +12,7 @@ const menus = [
     label: "Products",
     path: "/products",
     links: [
-      { label: "Shop all products", to: "/products" },
+      { label: "Explore Our Products", to: "/products" },
       ...[...primaryShopCategories, ...additionalShopCategories].map(({ family, label }) => ({
         label,
         to: "/products" as const,
@@ -84,13 +84,25 @@ function MenuLinks({ links, currentHref }: { links: readonly MenuLink[]; current
             </li>
           );
         }
-        const expectedHref = link.family ? `/products?family=${link.family}` : "/products";
+        if (link.family) {
+          return (
+            <li key={link.label}>
+              <Link
+                to="/collections/$family"
+                params={{ family: link.family }}
+                aria-current={currentHref === `/collections/${link.family}` ? "page" : undefined}
+              >
+                {content}
+              </Link>
+            </li>
+          );
+        }
         return (
           <li key={link.label}>
             <Link
               to={link.to}
-              search={link.family ? { family: link.family } : {}}
-              aria-current={expectedHref === currentHref ? "page" : undefined}
+              search={{}}
+              aria-current={link.to === currentHref ? "page" : undefined}
             >
               {content}
             </Link>
@@ -243,7 +255,10 @@ export function SiteHeader() {
                     aria-expanded={expanded}
                     aria-controls={`primary-menu-${item.id}`}
                     data-active={
-                      item.id === "spaces" ? href === "/#spaces" : pathname.startsWith(item.path)
+                      item.id === "spaces"
+                        ? href === "/#spaces"
+                        : pathname.startsWith(item.path) ||
+                          (item.id === "products" && pathname.startsWith("/collections/"))
                     }
                     data-testid={item.id === "products" ? "product-menu-toggle" : undefined}
                     onClick={() => {

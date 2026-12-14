@@ -1,19 +1,23 @@
-import { useQuery } from "@tanstack/react-query";
-import { fetchCatalogue } from "@/reference/lib/api";
-import demoProducts from "@/data/reference-products.json";
-import demoFamilies from "@/data/reference-families.json";
+﻿import { useQuery } from "@tanstack/react-query";
+import { getCatalogue } from "@/lib/commerce";
 import type { StoreProduct } from "@/lib/storefront";
 
-export type CatalogueProduct = (typeof demoProducts)[number] | StoreProduct;
+export type CatalogueProduct = StoreProduct;
+
 export function useCatalogue() {
   return useQuery({
     queryKey: ["storefront-catalogue"],
-    queryFn: async () =>
-      (await fetchCatalogue()) as {
-        products: CatalogueProduct[];
-        families: (typeof demoFamilies)[number][];
-      },
+    queryFn: async ({ signal }) => {
+      const deadline = AbortSignal.timeout(20000);
+      try {
+        return await getCatalogue({ signal: AbortSignal.any([signal, deadline]) });
+      } catch (error) {
+        if (deadline.aborted)
+          throw new Error("The catalogue took too long to load. Please try again.");
+        throw error;
+      }
+    },
     staleTime: 30000,
-    retry: 1,
+    retry: false,
   });
 }

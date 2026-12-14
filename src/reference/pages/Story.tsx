@@ -3,7 +3,7 @@
 import { Link } from "@/reference/router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/reference/components/Chrome";
-import { FadePage, Reveal } from "@/reference/components/Reveal";
+import { Reveal } from "@/reference/components/Reveal";
 import WoodRings from "@/reference/components/WoodRings";
 import { IMG } from "@/reference/data/chapters";
 
@@ -39,19 +39,27 @@ const VALUES = [
 
 export default function Story() {
   return (
-    <FadePage>
-      <PageHero eyebrow="Our story" title="Designed in India." italic="Built for the world.">
+    <>
+      <PageHero
+        eyebrow="Our story"
+        title="Designed in India."
+        italic="Built for the world."
+        image={{
+          src: "/images/home/video/workshop.webp",
+          alt: "A carpenter sanding a timber piece",
+        }}
+      >
         Timber Acoustics brings affordable soundproofing and acoustic treatment to recording
         studios, home theatres, restaurants, offices and auditoriums — solutions that improve how a
         room sounds and how it looks, together.
       </PageHero>
 
-      <div className="mx-auto max-w-[1500px] px-5 md:px-10">
+      <div className="ta-shell ta-story-chapters">
         {CHAPTERS.map((c, i) => (
           <section
             key={c.n}
             data-testid={`story-chapter-${c.n}`}
-            className={`grid items-center gap-12 border-t border-timber-ink/10 py-20 md:grid-cols-12 md:py-28 ${
+            className={`grid items-center gap-8 border-t border-timber-ink/10 py-10 md:grid-cols-12 md:py-16 ${
               i % 2 ? "" : ""
             }`}
           >
@@ -81,16 +89,13 @@ export default function Story() {
         ))}
       </div>
 
-      <section
-        className="grain relative overflow-hidden bg-timber-sand"
-        data-testid="story-workshop"
-      >
+      <section className="ta-story-workshop relative overflow-hidden" data-testid="story-workshop">
         <WoodRings
           size={460}
           opacity={0.1}
           className="pointer-events-none absolute -left-32 -bottom-28"
         />
-        <div className="relative z-10 mx-auto grid max-w-[1500px] items-center gap-14 px-5 py-24 md:grid-cols-12 md:px-10 md:py-32">
+        <div className="ta-shell relative z-10 grid items-center gap-10 py-12 md:grid-cols-12 md:py-16">
           <Reveal className="md:col-span-5">
             <p className="label-eyebrow">The workshop</p>
             <h2 className="mt-5 font-display text-3xl font-light leading-[1.08] tracking-tight text-timber-ink sm:text-4xl">
@@ -122,10 +127,7 @@ export default function Story() {
         </div>
       </section>
 
-      <section
-        className="mx-auto max-w-[1500px] px-5 py-24 md:px-10 md:py-32"
-        data-testid="story-values"
-      >
+      <section className="ta-shell ta-story-values py-12 md:py-16" data-testid="story-values">
         <Reveal>
           <p className="label-eyebrow">What holds it together</p>
         </Reveal>
@@ -148,11 +150,7 @@ export default function Story() {
               The final test is not a graph — it is the moment a listener stops noticing the
               treatment.
             </p>
-            <Link
-              to="/products"
-              data-testid="story-explore-cta"
-              className="group inline-flex items-center gap-3 rounded-full bg-timber-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-timber-cream transition-colors duration-300 hover:bg-timber-orange"
-            >
+            <Link to="/products" data-testid="story-explore-cta" className="action-button">
               Explore products
               <ArrowRight
                 size={14}
@@ -162,6 +160,6 @@ export default function Story() {
           </div>
         </Reveal>
       </section>
-    </FadePage>
+    </>
   );
 }

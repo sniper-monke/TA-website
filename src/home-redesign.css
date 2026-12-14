@@ -1,11 +1,3 @@
-@font-face {
-  font-family: Raleway;
-  font-style: normal;
-  font-weight: 601 900;
-  font-display: swap;
-  src: url(/fonts/1Ptug8zYS_SKggPNyC0ITw.woff2) format("woff2");
-}
-
 .timber-home {
   /* Timber Acoustics Brand Book, pages 11–16. */
   --home-ink: #153a54;
@@ -843,6 +835,19 @@
   pointer-events: none;
 }
 
+.timber-home-hero > .ta-live-contours {
+  z-index: -1;
+  opacity: 0.9;
+  mask-image:
+    radial-gradient(ellipse 77% 110% at 8% 58%, #000 24%, #000a 52%, #0002 81%, transparent 100%),
+    linear-gradient(180deg, transparent, #000 10% 89%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.timber-home-hero:has(> .ta-live-contours[data-drawn]) .timber-home-hero-contours {
+  visibility: hidden;
+}
+
 .timber-home-video {
   position: relative;
   isolation: isolate;
@@ -882,7 +887,7 @@
   mask-image: linear-gradient(90deg, transparent, #000 30%);
 }
 
-.timber-home :is(.timber-home-video-control, .timber-home-logo-control) {
+.timber-home .timber-home-video-control {
   display: grid;
   width: 44px;
   height: 44px;
@@ -1051,12 +1056,11 @@
 }
 
 .timber-home-trust-heading {
-  position: relative;
-  display: grid;
-  min-height: 44px;
-  padding-inline: 2.9rem;
-  place-items: center;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
 }
 
 .ta-experience .timber-home .timber-home-trust h2 {
@@ -1064,55 +1068,24 @@
   letter-spacing: -0.035em !important;
 }
 
-.timber-home .timber-home-logo-control {
-  position: absolute;
-  inset: 0 0 auto auto;
-  color: var(--home-ink);
-  background: var(--home-paper);
+.timber-home-trust-heading button {
+  position: static;
+  transform: none;
+  translate: none;
 }
 
-.timber-home-logo-viewport {
-  width: 100%;
-  overflow: hidden;
-  margin-top: 0.5rem;
-  mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent);
-}
-
-.timber-home-logo-track {
-  display: flex;
-  width: max-content;
-  animation: timber-logos 90s linear infinite;
-}
-
-.timber-home-logo-viewport:is([data-paused="true"], :hover) .timber-home-logo-track {
-  animation-play-state: paused;
-}
-
-.timber-home-logos {
-  display: flex;
-  margin: 0;
-  list-style: none;
-  gap: clamp(1.1rem, 2.7vw, 2.6rem);
-  padding: 0 clamp(1.1rem, 2.7vw, 2.6rem) 0 0;
-}
-
-.timber-home-logos li {
+.timber-home-logos .timber-home-logo-slide {
   display: grid;
   place-items: center;
-  width: clamp(6rem, 10vw, 9rem);
-  min-height: 3.2rem;
+  flex-basis: clamp(6.5rem, 14vw, 11rem);
+  min-height: 4.25rem;
 }
 
-.timber-home-logos img {
+.timber-home-logo-slide img {
   width: 100%;
+  max-width: 8rem;
   height: clamp(1.8rem, 3.1vw, 2.85rem);
   object-fit: contain;
-}
-
-@keyframes timber-logos {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 .timber-home-approach-layout {
@@ -1235,23 +1208,499 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .timber-home-logo-viewport {
-    mask-image: none;
+/* Homepage review */
+.timber-home-marquee {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.timber-home-promotion {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.1rem clamp(0.5rem, 2vw, 1.6rem);
+  padding-block: 0.35rem;
+}
+
+.timber-home-promotion a {
+  color: inherit;
+}
+
+.timber-home-hero {
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  min-height: clamp(27rem, 44vw, 40rem);
+}
+
+.ta-experience .timber-home .timber-home-hero-copy h1 {
+  max-width: 16ch;
+  font-size: clamp(2.65rem, 4.55vw, 5.5rem);
+  line-height: 1;
+}
+
+.timber-home-hero h1 em {
+  white-space: normal;
+  font-size: 0.9em;
+}
+
+.timber-home-hero-copy p {
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.25vw, 1.22rem);
+}
+
+.timber-home-video[data-clip="hero"] {
+  margin: 0;
+}
+
+.timber-home-video[data-clip="hero"] .timber-home-video-media {
+  mask-image: none;
+}
+
+.timber-home-range .timber-home-shell {
+  max-width: 86rem;
+}
+
+.timber-home-range .timber-home-chapter-heading p {
+  max-width: 58ch;
+  margin: 0.7rem 0 0;
+}
+
+.ta-experience .timber-home .timber-home-chapter h2 {
+  font-size: clamp(1.85rem, 3.4vw, 3.65rem);
+}
+
+.timber-home-range-grid {
+  grid-auto-rows: minmax(12rem, auto);
+}
+
+.timber-home-range-grid a:nth-child(n) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: stretch;
+  grid-column: span 4;
+  min-height: 0;
+  color: var(--home-ink);
+  background: var(--home-white);
+  border: 1px solid var(--home-rule);
+}
+
+.timber-home-range-grid a:nth-child(1) {
+  grid-column: span 6;
+  grid-row: span 2;
+}
+
+.timber-home-range-grid a:nth-child(2),
+.timber-home-range-grid a:nth-child(3),
+.timber-home-range-grid a:nth-child(4),
+.timber-home-range-grid a:nth-child(5) {
+  grid-column: span 3;
+}
+
+.timber-home-range-grid a:nth-child(6),
+.timber-home-range-grid a:nth-child(7) {
+  grid-column: span 6;
+}
+
+.timber-home-range-grid a::after,
+.timber-home-space-grid a::after {
+  content: none;
+}
+
+.timber-home-range-grid img {
+  position: static;
+  aspect-ratio: 1.55;
+  object-fit: contain;
+  background: var(--home-beige);
+  transform: none;
+}
+
+.timber-home-range-grid a:first-child img {
+  aspect-ratio: 1.22;
+}
+
+.timber-home-range-grid a[data-family="timberslat"] img {
+  background: #e7dac8;
+  mix-blend-mode: multiply;
+}
+
+.timber-home-range-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(0.65rem, 1.3vw, 1.15rem);
+  background: var(--home-white);
+}
+
+.ta-experience .timber-home .timber-home-range-grid a:nth-child(n) h3 {
+  padding: 0;
+  font-size: clamp(0.98rem, 1.68vw, 1.45rem);
+}
+
+.timber-home-range-copy p {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+}
+
+.timber-home[data-home-scroll] .timber-home-range-grid a img {
+  translate: none;
+}
+
+.timber-home .timber-home-range-grid a:is(:hover, :focus-visible) img {
+  transform: scale(1.022);
+}
+
+.timber-home-latest .timber-home-product-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.timber-home-spaces .timber-home-chapter-heading {
+  justify-content: start;
+  text-align: start;
+}
+
+.timber-home-space-grid {
+  display: flex;
+  align-items: stretch;
+  justify-content: start;
+  overflow: visible;
+  padding: 0;
+}
+
+.timber-home-space-grid article {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid var(--home-rule);
+  background: var(--home-paper);
+  transition: flex-grow 240ms var(--home-ease);
+}
+
+.timber-home-space-grid article[data-active="true"] {
+  flex-grow: 1.25;
+}
+
+.timber-home-space-grid button {
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  text-align: start;
+  font-weight: 750;
+}
+
+.timber-home-space-grid button[aria-expanded="true"] {
+  background: var(--home-ink);
+  color: var(--home-white);
+}
+
+.timber-room-preview {
+  position: relative;
+  min-height: clamp(11rem, 18vw, 17rem);
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  padding: 0.55rem;
+  overflow: hidden;
+}
+
+.timber-room-preview img {
+  z-index: -1;
+  filter: none;
+  transform: none;
+  translate: none;
+}
+
+.timber-home-space-grid .timber-room-preview a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  aspect-ratio: auto;
+  padding: 0.55rem 0.7rem;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+}
+
+.timber-home-space-grid article:not([data-active="true"]) .timber-room-preview a {
+  visibility: hidden;
+}
+
+.timber-home-editorial {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1rem;
+}
+
+.timber-home-editorial a {
+  display: block;
+  background: var(--home-beige);
+}
+
+.timber-home-editorial img {
+  width: 100%;
+  height: clamp(8rem, 20vw, 17rem);
+  object-fit: cover;
+}
+
+.timber-home-editorial h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.65rem;
+}
+
+@media (max-width: 680px) {
+  .timber-home-promotion {
+    font-size: 0.76rem;
   }
 
-  .timber-home-logo-track {
-    width: auto;
+  .timber-home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
   }
 
-  .timber-home-logos {
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 0.3rem;
-    padding: 0;
+  .timber-home-range-grid {
+    grid-auto-rows: auto;
+    grid-template-rows: none;
   }
 
-  .timber-home-logos[aria-hidden="true"] {
+  .timber-home-range-grid a:nth-child(n) {
+    grid-column: span 6;
+    grid-row: auto;
+  }
+
+  .timber-home-range-grid a:first-child,
+  .timber-home-range-grid a:last-child {
+    grid-column: span 12;
+  }
+
+  .timber-home-range-grid a:first-child img,
+  .timber-home-range-grid a:last-child img {
+    aspect-ratio: 1.9;
+  }
+
+  .timber-home-space-grid {
+    flex-direction: column;
+  }
+
+  .timber-home-space-grid article {
+    flex-basis: auto;
+  }
+
+  .timber-home-space-grid article:not([data-active="true"]) .timber-room-preview {
     display: none;
+  }
+
+  .timber-home-latest .timber-home-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timber-home-space-grid article {
+    transition: none;
+  }
+
+  .timber-home .timber-home-range-grid a:is(:hover, :focus-visible) img {
+    transform: none;
+  }
+}
+
+.timber-home-range-grid
+  a:is([data-family="bass-traps"], [data-family="diffusion"], [data-family="room-kits"])
+  img {
+  object-fit: cover;
+}
+
+.timber-home-panels .timber-home-video-media img {
+  object-position: center 40%;
+}
+
+.timber-home-video[data-clip="hero"] img {
+  object-position: 52% center;
+}
+
+/* Keep media inset with the same reading edge as the category grid. */
+.timber-home-hero {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.2rem, 3.2vw, 3.6rem);
+  padding: clamp(1.25rem, 3vw, 3rem) clamp(1rem, 4vw, 4.5rem);
+  min-height: 0;
+}
+
+.timber-home-hero .timber-home-hero-copy {
+  padding: clamp(1rem, 2vw, 2rem) 0;
+}
+
+.ta-experience .timber-home .timber-home-hero-copy h1 {
+  font-size: clamp(2.4rem, 4.55vw, 4.8rem);
+  letter-spacing: -0.055em !important;
+  max-width: 17ch;
+}
+
+.timber-home-hero h1 em {
+  display: block;
+  width: 100%;
+}
+
+.timber-home-hero-copy .timber-home-hero-contours {
+  opacity: 0.15;
+  inset: -30% auto auto -24%;
+}
+
+.timber-home-hero-copy p {
+  max-width: 45ch;
+  margin-block: 1rem 1.35rem;
+}
+
+.timber-home-video[data-clip="hero"] {
+  min-height: clamp(21rem, 39vw, 36rem);
+  border-radius: var(--ta-card-radius);
+  overflow: hidden;
+}
+
+.timber-home .timber-home-button {
+  gap: 0.55rem;
+  background: var(--ta-action);
+}
+
+.timber-home-range .timber-home-shell {
+  max-width: none;
+}
+
+.timber-home-range-grid a:nth-child(n),
+.timber-home-product-grid a {
+  border: 1px solid var(--ta-rule);
+  border-radius: var(--ta-card-radius);
+  transition:
+    border-color var(--ta-feedback),
+    background-color var(--ta-feedback);
+}
+
+.timber-home-range-grid a:is(:hover, :focus-visible, :active),
+.timber-home-product-grid a:is(:hover, :focus-visible, :active) {
+  border-color: var(--ta-focus);
+}
+
+.timber-home-range-grid a:not([data-family="absorption"]) img {
+  object-fit: contain;
+}
+
+.timber-home-range-grid a[data-family="accessories-and-materials"] img {
+  background: #d68a43;
+}
+
+.timber-home-range-grid a[data-family="bass-traps"] img {
+  background: #d9a34d;
+}
+
+.timber-home-range-grid a[data-family="diffusion"] img {
+  background: #6c3e2a;
+}
+
+.timber-home-range-copy {
+  background: var(--ta-white);
+}
+
+.timber-home-range-grid img,
+.timber-home-product-grid img {
+  transition: transform var(--ta-expand);
+}
+
+.timber-home .timber-home-range-grid a:is(:hover, :focus-visible) img,
+.timber-home .timber-home-product-grid a:is(:hover, :focus-visible) img {
+  transform: scale(1.02);
+}
+
+.timber-home-panels .timber-home-video-media::after {
+  background: linear-gradient(90deg, #112e41fa 0%, #112e41dd 32%, #112e4164 62%, #112e4114 100%);
+}
+
+.timber-home-panels-copy {
+  padding-block: clamp(2rem, 4.8vw, 4rem);
+}
+
+.timber-home-panels-copy p {
+  max-width: 48ch;
+}
+
+.timber-home-product-grid .timber-home-product-image {
+  aspect-ratio: 1.35;
+  background: #f0e9dc;
+}
+
+.timber-home-space-grid article {
+  border-radius: var(--ta-card-radius);
+  overflow: hidden;
+  transition:
+    flex-grow var(--ta-expand),
+    border-color var(--ta-feedback);
+}
+
+.timber-home-space-grid article[data-active="true"] {
+  border-color: var(--ta-focus);
+}
+
+.timber-home-space-grid button {
+  position: relative;
+}
+
+.timber-home-space-grid button:focus-visible,
+.timber-home-space-grid .timber-room-preview a:focus-visible {
+  z-index: 1;
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.timber-room-preview [src*="/studio."] {
+  object-position: center 43%;
+}
+
+.timber-room-preview [src*="/podcast."] {
+  object-position: center 60%;
+}
+
+.timber-home-approach .timber-home-video {
+  border-radius: var(--ta-card-radius);
+}
+
+@media (max-width: 680px) {
+  .timber-home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 1.15rem 1rem 1.35rem;
+  }
+
+  .timber-home-hero .timber-home-hero-copy {
+    padding: 0.4rem 0 0;
+  }
+
+  .timber-home-hero > .ta-live-contours {
+    mask-image:
+      radial-gradient(ellipse 117% 68% at 4% 47%, #000 16%, #0009 55%, transparent 100%),
+      linear-gradient(transparent, #000 10% 74%, transparent 100%);
+  }
+
+  .ta-experience .timber-home .timber-home-hero-copy h1 {
+    font-size: clamp(2.12rem, 10.3vw, 3.7rem);
+  }
+
+  .timber-home-video[data-clip="hero"] {
+    min-height: 0;
+    aspect-ratio: 1.4;
+  }
+
+  .timber-home-panels .timber-home-video-media::after {
+    background: linear-gradient(90deg, #112e41f2, #112e41b9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timber-home-space-grid article,
+  .timber-home-range-grid img,
+  .timber-home-product-grid img {
+    transition: none;
+  }
+
+  .timber-home .timber-home-product-grid a:is(:hover, :focus-visible) img,
+  .timber-home .timber-home-range-grid a:is(:hover, :focus-visible) img {
+    transform: none;
   }
 }

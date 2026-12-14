@@ -9,6 +9,17 @@ export const Route = createFileRoute("/products/$slug")({
     if (!product) throw notFound();
     return product;
   },
+  head: ({ loaderData: product }) => ({
+    meta: product
+      ? [
+          { title: product.seo?.title || `${product.name} | Timber Acoustics` },
+          {
+            name: "description",
+            content: product.seo?.description || product.purpose.replace(/\s+/g, " ").slice(0, 160),
+          },
+        ]
+      : [],
+  }),
   component: ProductPage,
 });
 

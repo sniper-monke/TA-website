@@ -5,7 +5,7 @@ import { Link, useParams } from "@/reference/router";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { api, errorMessage, mediaUrl, formatPrice } from "@/reference/lib/api";
 import { PageHero, NotFound } from "@/reference/components/Chrome";
-import { FadePage, Reveal } from "@/reference/components/Reveal";
+import { Reveal } from "@/reference/components/Reveal";
 import { ErrorNotice } from "@/reference/components/Forms";
 
 const ROOM_LABELS = {
@@ -58,8 +58,16 @@ export default function Projects() {
   }, []);
   const visible = projects?.filter((p) => filter === "all" || p.room_type === filter);
   return (
-    <FadePage>
-      <PageHero eyebrow="Spaces / Project gallery" title="Sound, given" italic="a sense of place.">
+    <>
+      <PageHero
+        eyebrow="Spaces / Project gallery"
+        title="Sound, given"
+        italic="a sense of place."
+        image={{
+          src: "/images/home/installed-panels.webp",
+          alt: "Wall and ceiling acoustic panels in a studio",
+        }}
+      >
         Rooms with a point of view. Materials with a purpose.
       </PageHero>
       <section className="shell projects-index" data-testid="projects-index">
@@ -97,7 +105,7 @@ export default function Projects() {
           </p>
         )}
       </section>
-    </FadePage>
+    </>
   );
 }
 
@@ -129,20 +137,21 @@ export function ProjectDetail() {
       </section>
     );
   return (
-    <FadePage>
-      <section className="project-detail-hero">
-        <img src={mediaUrl(p.gallery[0])} alt={p.title} />
-        <div className="photo-shade" />
-        <div className="shell">
-          <Link to="/projects" className="light-link" data-testid="project-back">
+    <>
+      <PageHero
+        eyebrow={`${ROOM_LABELS[p.room_type]} / ${p.sample ? "Illustrative project" : p.location}`}
+        title={p.title}
+        titleTestId="project-title"
+        image={{
+          src: mediaUrl(p.gallery[0]),
+          alt: p.sample ? `${p.title} — illustrative room photography` : p.title,
+        }}
+        backLink={
+          <Link to="/projects" className="ta-text-link" data-testid="project-back">
             ← All spaces
           </Link>
-          <p className="label-eyebrow">
-            {ROOM_LABELS[p.room_type]} / {p.sample ? "Illustrative project" : p.location}
-          </p>
-          <h1 data-testid="project-title">{p.title}</h1>
-        </div>
-      </section>
+        }
+      />
       <section className="shell project-story">
         <div className="project-facts" data-testid="project-facts">
           <div>
@@ -225,6 +234,6 @@ export function ProjectDetail() {
           Explore a room like this <ArrowRight size={16} />
         </Link>
       </section>
-    </FadePage>
+    </>
   );
 }

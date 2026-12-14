@@ -3,16 +3,20 @@
 import { Link, useParams } from "@/reference/router";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { GUIDES, schemeLink } from "@/reference/data/guides";
-import { FadePage, Reveal, MaskedLine } from "@/reference/components/Reveal";
+import { Reveal } from "@/reference/components/Reveal";
 import { PageHero, NotFound } from "@/reference/components/Chrome";
 
 export default function Guides() {
   return (
-    <FadePage>
+    <>
       <PageHero
         eyebrow="Field notes / Acoustic guides"
         title="Every room has"
         italic="a different rhythm."
+        image={{
+          src: "/images/home/listening.webp",
+          alt: "Absorbers and timber diffusers in a listening room",
+        }}
       >
         Thoughtful starting points for the spaces we live, create and work in.
       </PageHero>
@@ -37,7 +41,7 @@ export default function Guides() {
           </Reveal>
         ))}
       </section>
-    </FadePage>
+    </>
   );
 }
 
@@ -46,24 +50,24 @@ export function GuideDetail() {
   const g = GUIDES.find((x) => x.slug === slug);
   if (!g) return <NotFound />;
   return (
-    <FadePage>
-      <section className="guide-hero" data-testid="guide-detail">
-        <img src={g.image} alt={`${g.title} room inspiration`} />
-        <div className="photo-shade" />
-        <div className="shell guide-hero-copy">
-          <Link to="/guides" className="light-link" data-testid="guide-back">
+    <>
+      <PageHero
+        eyebrow={`Field notes ${g.number} / ${g.title}`}
+        title={g.phrase}
+        testId="guide-detail"
+        image={{
+          src: g.image,
+          alt: `${g.title} room inspiration`,
+          caption: "Illustrative photography",
+        }}
+        backLink={
+          <Link to="/guides" className="ta-text-link" data-testid="guide-back">
             ← All room guides
           </Link>
-          <p className="label-eyebrow">
-            Field notes {g.number} / {g.title}
-          </p>
-          <h1>
-            <MaskedLine>{g.phrase}</MaskedLine>
-          </h1>
-          <p>{g.intro}</p>
-        </div>
-        <span className="photo-credit">Illustrative photography</span>
-      </section>
+        }
+      >
+        {g.intro}
+      </PageHero>
       <section className="shell guide-body">
         <div className="guide-article">
           <div className="section-rule">
@@ -130,6 +134,6 @@ export function GuideDetail() {
           ))}
         </div>
       </section>
-    </FadePage>
+    </>
   );
 }

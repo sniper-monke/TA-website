@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { imageFallback } from "@/lib/image-fallback";
 import { BrandContours } from "./BrandContours";
@@ -18,14 +18,11 @@ const artists = [
   { name: "Suleman", image: "suleman" },
 ];
 
-export function HomeArtists({ reducedMotion }: { reducedMotion: boolean }) {
-  const section = useRef<HTMLElement>(null);
+export function HomeArtists() {
   const rail = useRef<HTMLUListElement>(null);
   const indicator = useRef<HTMLSpanElement>(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [canGoForward, setCanGoForward] = useState(true);
-  const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   const syncRail = useCallback(() => {
     const viewport = rail.current;
@@ -49,17 +46,6 @@ export function HomeArtists({ reducedMotion }: { reducedMotion: boolean }) {
     return () => observer.disconnect();
   }, [syncRail]);
 
-  useEffect(() => {
-    const element = section.current;
-    if (!element || typeof IntersectionObserver === "undefined") return;
-
-    const observer = new IntersectionObserver(([entry]) =>
-      setInView(entry?.isIntersecting ?? false),
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
   function move(direction: -1 | 1) {
     const viewport = rail.current;
     if (!viewport || (direction < 0 ? !canGoBack : !canGoForward)) return;
@@ -72,8 +58,6 @@ export function HomeArtists({ reducedMotion }: { reducedMotion: boolean }) {
       className="timber-home-chapter timber-home-artists"
       id="artists"
       aria-labelledby="home-artists-title"
-      data-motion={inView && !paused && !reducedMotion ? "playing" : "paused"}
-      ref={section}
     >
       <BrandContours className="timber-home-artist-contours" />
       <div className="timber-home-shell">
@@ -86,19 +70,6 @@ export function HomeArtists({ reducedMotion }: { reducedMotion: boolean }) {
             role="group"
             aria-label="Artist gallery controls"
           >
-            {!reducedMotion && (
-              <button
-                type="button"
-                aria-label={paused ? "Play gallery animation" : "Pause gallery animation"}
-                onClick={() => setPaused((wasPaused) => !wasPaused)}
-              >
-                {paused ? (
-                  <Play size={17} aria-hidden="true" />
-                ) : (
-                  <Pause size={17} aria-hidden="true" />
-                )}
-              </button>
-            )}
             <button
               type="button"
               aria-label="Previous artists"

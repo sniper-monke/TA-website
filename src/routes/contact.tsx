@@ -49,7 +49,7 @@ function Contact() {
       >
         For studios, architects, designers and homes. A little detail is a good place to start.
       </PageHero>
-      <div className="mx-auto max-w-3xl px-5 py-16">
+      <div className="ta-shell ta-contact-content">
         {enquiryProduct && (
           <p className="ta-contact-product-note">
             Your enquiry: <strong>{enquiryProduct}</strong>. Your selection is included in the
@@ -160,9 +160,7 @@ function Contact() {
                 defaultValue={draft["msg"] ?? initialMessage}
               />
             </label>
-            <button className="label-mono bg-signal py-4 text-accent-foreground transition-colors hover:bg-foreground md:col-span-2">
-              Preview enquiry
-            </button>
+            <button className="ta-button md:col-span-2">Preview enquiry</button>
           </form>
         )}
       </div>

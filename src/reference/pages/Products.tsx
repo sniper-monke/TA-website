@@ -1,14 +1,23 @@
-import { getRouteApi, Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
-import { additionalShopCategories, primaryShopCategories } from "@/data/catalogue-navigation";
+import {
+  acousticMaterials,
+  additionalShopCategories,
+  getShopCategory,
+  primaryShopCategories,
+  shopCategories,
+  shopIntroduction,
+} from "@/data/catalogue-navigation";
+import { acousticMaterialHandles, absorberOffers } from "@/data/absorber-offers";
+import { homePhoto } from "@/components/experience/home-content";
+import { imageFallback } from "@/lib/image-fallback";
 import { useCatalogue, type CatalogueProduct } from "@/hooks/use-catalogue";
 import { formatPrice, errorMessage } from "@/reference/lib/api";
 import ProductCard from "@/reference/components/ProductCard";
 import { ReferenceSlider } from "@/reference/components/ReferenceSlider";
 import { ErrorNotice } from "@/reference/components/Forms";
 
-const route = getRouteApi("/products/");
 const pageSize = 8;
 const sorts = [
   ["featured", "Featured"],
@@ -30,15 +39,25 @@ const homepageRanges = {
       ),
   },
 };
-const categories = [...primaryShopCategories, ...additionalShopCategories];
 
-function inFamily(product: CatalogueProduct, family: string) {
-  return product.family === family || ("families" in product && product.families.includes(family));
+function inFamily(product: CatalogueProduct, family: string): boolean {
+  if (family === acousticMaterials.family) {
+    return (
+      acousticMaterialHandles.has(product.slug) ||
+      ("families" in product && product.families.includes(family))
+    );
+  }
+  return (
+    product.family === family ||
+    ("families" in product && product.families.includes(family)) ||
+    (family === "accessories-and-materials" && inFamily(product, acousticMaterials.family))
+  );
 }
 
-export default function Products() {
-  const { family, range, view } = route.useSearch();
-  const navigate = route.useNavigate();
+export type ShopSearch = { family?: string; view?: "all"; range?: keyof typeof homepageRanges };
+
+export default function Products({ family, range, view }: ShopSearch) {
+  const navigate = useNavigate();
   const { data, isPending, isError, error, refetch } = useCatalogue();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("featured");
@@ -53,14 +72,34 @@ export default function Products() {
   const families = data?.families ?? [];
   const extraCategories = [
     ...additionalShopCategories,
+    acousticMaterials,
     ...families
-      .filter(({ slug }) => !categories.some((category) => category.family === slug))
+      .filter(
+        ({ slug }) =>
+          slug !== acousticMaterials.family &&
+          !shopCategories.some((category) => category.family === slug),
+      )
       .map(({ slug, name }) => ({ family: slug, label: name })),
   ];
   const categoryLabel =
-    categories.find((category) => category.family === family)?.label ??
+    extraCategories.find((category) => category.family === family)?.label ??
+    getShopCategory(family)?.label ??
     families.find(({ slug }) => slug === family)?.name;
   const selectedTitle = activeRange?.label ?? categoryLabel ?? "All products";
+  const category = getShopCategory(family);
+  const section = family === acousticMaterials.family ? acousticMaterials : category;
+  const hero = section ?? shopIntroduction;
+  const isOverview = !activeRange && (!family || family === "all");
+  const heroImage =
+    "hero" in hero
+      ? hero.hero
+      : category
+        ? homePhoto(category.image)
+        : homePhoto("range/studio-accessories");
+  const heroAlt = "alt" in hero ? hero.alt : "";
+  const hasMaterialCollection = products?.some((product) =>
+    inFamily(product, acousticMaterials.family),
+  );
 
   const bounds = useMemo(() => {
     const prices = (products ?? []).map((product) => product.price);
@@ -75,27 +114,30 @@ export default function Products() {
   const search = query.trim().toLowerCase();
   const refinements = Number(Boolean(search)) + Number(priceChanged);
   const grouped = !family && !range && !view && !refinements && sort === "featured";
-  const visible = useMemo(
-    () =>
-      (products ?? [])
-        .filter(
-          (product) =>
-            (!family || family === "all" || inFamily(product, family)) &&
-            (!activeRange || activeRange.matches(product)) &&
-            product.name.toLowerCase().includes(search) &&
-            product.price >= min &&
-            product.price <= max,
-        )
-        .sort((a, b) => {
-          if (sort === "price-asc") return a.price - b.price;
-          if (sort === "price-desc") return b.price - a.price;
-          const alphabetical = a.name.localeCompare(b.name);
-          return sort === "name"
-            ? alphabetical
-            : Number(b.featured) - Number(a.featured) || alphabetical;
-        }),
-    [products, family, activeRange, search, min, max, sort],
-  );
+  const visible = useMemo(() => {
+    const matching = (products ?? []).filter(
+      (product) =>
+        (!family || family === "all" || inFamily(product, family)) &&
+        (!activeRange || activeRange.matches(product)) &&
+        product.name.toLowerCase().includes(search) &&
+        product.price >= min &&
+        product.price <= max,
+    );
+    const showCombined =
+      !priceChanged &&
+      sort === "featured" &&
+      matching.some(({ slug }) => slug === absorberOffers[3]);
+    return matching
+      .filter(({ slug }) => !showCombined || slug !== absorberOffers[5])
+      .sort((a, b) => {
+        if (sort === "price-asc") return a.price - b.price;
+        if (sort === "price-desc") return b.price - a.price;
+        const alphabetical = a.name.localeCompare(b.name);
+        return sort === "name"
+          ? alphabetical
+          : Number(b.featured) - Number(a.featured) || alphabetical;
+      });
+  }, [products, family, activeRange, search, min, max, sort, priceChanged]);
 
   useEffect(() => setLimit(pageSize), [family, range, view, search, sort, min, max]);
 
@@ -126,10 +168,58 @@ export default function Products() {
     <section className="ta-shop-all" aria-labelledby="shop-title" data-testid="catalogue">
       <div className="ta-shop-all-shell ta-shop-all-catalogue">
         <div className="ta-shop-all-intro">
-          <h1 id="shop-title">
-            Shop <em>all.</em>
-          </h1>
+          <div>
+            {!isOverview && (
+              <Link className="ta-shop-back" to="/products" search={{}}>
+                All Products
+              </Link>
+            )}
+            <h1 id="shop-title">{isOverview ? shopIntroduction.label : selectedTitle}</h1>
+            {(isOverview || section) && <p>{hero.description}</p>}
+            {family === "accessories-and-materials" && hasMaterialCollection && (
+              <Link
+                className="ta-shop-back"
+                to="/collections/$family"
+                params={{ family: acousticMaterials.family }}
+              >
+                Explore Acoustic Materials <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+          <img
+            src={heroImage}
+            alt={heroAlt}
+            onError={imageFallback}
+            fetchPriority="high"
+            srcSet={
+              heroImage === "/images/home/installed-panels.webp"
+                ? "/images/home/installed-panels-560.webp 560w, /images/home/installed-panels.webp 1000w"
+                : undefined
+            }
+            sizes="(max-width: 680px) calc(100vw - 4rem), (max-width: 1400px) 50vw, 680px"
+          />
         </div>
+
+        {(family === "absorption" || family === "accessories-and-materials") && (
+          <Link
+            className="ta-shop-back"
+            to="/products"
+            search={{ range: family === "absorption" ? "acoustic-art" : "studio-accessories" }}
+          >
+            {family === "absorption" ? "Explore Acoustic Art" : "Explore Studio Accessories"}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        )}
+
+        {isOverview && !view && (
+          <nav className="ta-shop-category-overview" aria-label="Explore product categories">
+            {shopCategories.map((item) => (
+              <Link key={item.family} to="/collections/$family" params={{ family: item.family }}>
+                {item.label} <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            ))}
+          </nav>
+        )}
 
         <div className="ta-shop-all-toolbar">
           <nav className="ta-shop-all-categories" aria-label="Product categories">
@@ -143,8 +233,8 @@ export default function Products() {
             {primaryShopCategories.map((category) => (
               <Link
                 key={category.family}
-                to="/products"
-                search={{ family: category.family }}
+                to="/collections/$family"
+                params={{ family: category.family }}
                 aria-current={family === category.family ? "page" : undefined}
               >
                 {category.label}
@@ -175,7 +265,11 @@ export default function Products() {
                 }}
               >
                 {extraCategories.map((category) => (
-                  <Link key={category.family} to="/products" search={{ family: category.family }}>
+                  <Link
+                    key={category.family}
+                    to="/collections/$family"
+                    params={{ family: category.family }}
+                  >
                     {category.label}
                   </Link>
                 ))}
@@ -193,11 +287,11 @@ export default function Products() {
               onChange={(event) => {
                 const choice = event.target.value;
                 if (choice === "range") return;
-                void navigate({
-                  to: "/products",
-                  search:
-                    choice === "catalogue" ? { view: "all" } : choice ? { family: choice } : {},
-                });
+                if (choice && choice !== "catalogue") {
+                  void navigate({ to: "/collections/$family", params: { family: choice } });
+                } else {
+                  void navigate({ to: "/products", search: choice ? { view: "all" } : {} });
+                }
               }}
             >
               <option value="">Shop by category</option>
@@ -213,9 +307,22 @@ export default function Products() {
           </label>
 
           <div className="ta-shop-all-controls">
+            <label className="ta-shop-all-search">
+              <span className="sr-only">Search products</span>
+              <Search size={17} aria-hidden="true" />
+              <input
+                data-testid="search-input"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search products"
+              />
+            </label>
+
             <button
               type="button"
               className="ta-shop-all-filter-button"
+              data-refined={refinements > 0}
               ref={filterButton}
               aria-expanded={filtersOpen}
               aria-controls="catalogue-filters"
@@ -250,17 +357,6 @@ export default function Products() {
             if (event.key === "Escape") closeFilters();
           }}
         >
-          <label className="ta-shop-all-search">
-            <span className="sr-only">Search products</span>
-            <Search size={17} aria-hidden="true" />
-            <input
-              data-testid="search-input"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search products"
-            />
-          </label>
           <details className="ta-shop-all-price">
             <summary>
               Price range <ChevronDown size={15} aria-hidden="true" />
@@ -287,89 +383,97 @@ export default function Products() {
           </div>
         </div>
 
-        {isPending && (
-          <p className="ta-shop-all-summary" role="status">
-            Loading products…
-          </p>
-        )}
-        {isError && (
-          <div className="ta-shop-all-message">
-            <ErrorNotice id="catalogue-error">{errorMessage(error)}</ErrorNotice>
-            <button type="button" data-testid="catalogue-retry" onClick={() => void refetch()}>
-              Try again
-            </button>
-          </div>
-        )}
-        {!isPending && !isError && visible.length === 0 && (
-          <div className="ta-shop-all-message" data-testid="empty-state">
-            <p>No products match your selection.</p>
-            {refinements > 0 && (
-              <button type="button" onClick={clearFilters}>
-                Clear filters
+        <div className="ta-shop-results" aria-busy={isPending}>
+          {isPending && (
+            <p className="ta-shop-all-summary" role="status">
+              Loading products…
+            </p>
+          )}
+          {products?.[0] && "source" in products[0] && products[0].source === "csv" && (
+            <p className="ta-shop-catalogue-note">
+              Showing the Shopify catalogue export. Live availability and checkout require a
+              connected store.
+            </p>
+          )}
+          {isError && (
+            <div className="ta-shop-all-message">
+              <ErrorNotice id="catalogue-error">{errorMessage(error)}</ErrorNotice>
+              <button type="button" data-testid="catalogue-retry" onClick={() => void refetch()}>
+                Try again
               </button>
-            )}
-            <Link to="/products" search={{}}>
-              Shop by category
-            </Link>
-          </div>
-        )}
-        {!isPending &&
-          !isError &&
-          visible.length > 0 &&
-          (grouped ? (
-            <>
-              <div className="ta-shop-all-previews" data-testid="product-grid">
-                {primaryShopCategories.slice(0, 3).map((category, index) => {
-                  const items = visible.filter((product) => inFamily(product, category.family));
-                  if (!items.length) return null;
-                  return (
-                    <section key={category.family} aria-labelledby={`shop-${category.family}`}>
-                      <div className="ta-shop-all-summary">
-                        <h2 id={`shop-${category.family}`}>{category.label}</h2>
-                        <Link
-                          to="/products"
-                          search={{ family: category.family }}
-                          aria-label={`Shop ${category.label}`}
-                        >
-                          View category <ArrowUpRight size={15} aria-hidden="true" />
-                        </Link>
-                      </div>
-                      <div className="ta-shop-all-grid ta-shop-all-preview-grid">
-                        {renderCards(items.slice(0, 3), index === 0)}
-                      </div>
-                    </section>
-                  );
-                })}
-              </div>
-              <div className="ta-shop-all-more">
-                <Link to="/products" search={{ view: "all" }}>
-                  Browse the full catalogue
-                </Link>
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="ta-shop-all-summary">
-                <h2>{selectedTitle}</h2>
-                <p data-testid="results-count" role="status">
-                  {visible.length} {visible.length === 1 ? "product" : "products"}
-                </p>
-              </div>
-              <div className="ta-shop-all-grid" data-testid="product-grid">
-                {renderCards(visible.slice(0, limit), true)}
-              </div>
-              {visible.length > limit && (
+            </div>
+          )}
+          {!isPending && !isError && visible.length === 0 && (
+            <div className="ta-shop-all-message" data-testid="empty-state">
+              <p>No products match your selection.</p>
+              {refinements > 0 && (
+                <button type="button" onClick={clearFilters}>
+                  Clear filters
+                </button>
+              )}
+              <Link to="/products" search={{}}>
+                Shop by category
+              </Link>
+            </div>
+          )}
+          {!isPending &&
+            !isError &&
+            visible.length > 0 &&
+            (grouped ? (
+              <>
+                <div className="ta-shop-all-previews" data-testid="product-grid">
+                  {primaryShopCategories.slice(0, 3).map((category, index) => {
+                    const items = visible.filter((product) => inFamily(product, category.family));
+                    if (!items.length) return null;
+                    return (
+                      <section key={category.family} aria-labelledby={`shop-${category.family}`}>
+                        <div className="ta-shop-all-summary">
+                          <h2 id={`shop-${category.family}`}>{category.label}</h2>
+                          <Link
+                            to="/collections/$family"
+                            params={{ family: category.family }}
+                            aria-label={`Shop ${category.label}`}
+                          >
+                            View category <ArrowUpRight size={15} aria-hidden="true" />
+                          </Link>
+                        </div>
+                        <div className="ta-shop-all-grid ta-shop-all-preview-grid">
+                          {renderCards(items.slice(0, 3), index === 0)}
+                        </div>
+                      </section>
+                    );
+                  })}
+                </div>
                 <div className="ta-shop-all-more">
-                  <button type="button" onClick={() => setLimit(limit + pageSize)}>
-                    Show more products
-                  </button>
-                  <p>
-                    Showing {limit} of {visible.length}
+                  <Link to="/products" search={{ view: "all" }}>
+                    Browse the full catalogue
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="ta-shop-all-summary">
+                  <h2>{selectedTitle}</h2>
+                  <p data-testid="results-count" role="status">
+                    {visible.length} {visible.length === 1 ? "product" : "products"}
                   </p>
                 </div>
-              )}
-            </>
-          ))}
+                <div className="ta-shop-all-grid" data-testid="product-grid">
+                  {renderCards(visible.slice(0, limit), true)}
+                </div>
+                {visible.length > limit && (
+                  <div className="ta-shop-all-more">
+                    <button type="button" onClick={() => setLimit(limit + pageSize)}>
+                      Show more products
+                    </button>
+                    <p>
+                      Showing {limit} of {visible.length}
+                    </p>
+                  </div>
+                )}
+              </>
+            ))}
+        </div>
         <div className="ta-shop-all-advice">
           <h2>Need help choosing?</h2>
           <Link to="/contact">

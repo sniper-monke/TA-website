@@ -1,0 +1,327 @@
+/* Shared public-page layout alongside the catalogue and product detail pages. */
+@font-face {
+  font-family: Raleway;
+  font-style: normal;
+  font-weight: 601 900;
+  font-display: swap;
+  src: url(/fonts/1Ptug8zYS_SKggPNyC0ITw.woff2) format("woff2");
+}
+
+.ta-experience .ta-page-hero {
+  isolation: isolate;
+  padding: clamp(6.5rem, 11vw, 9rem) 0 clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: 0;
+  background: #f8f4ee;
+}
+
+.ta-page-intro-shell {
+  display: grid;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+}
+
+.ta-page-hero[data-layout="photo"] .ta-page-intro-shell {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+}
+
+.ta-experience .ta-page-hero .ta-page-intro-inner {
+  max-width: 50rem;
+  margin: 0;
+}
+
+.ta-page-hero[data-layout="photo"] .ta-page-contours {
+  inset: auto auto -50% -12%;
+  width: min(55rem, 65vw);
+  height: auto;
+  opacity: 0.1;
+  mask-image: radial-gradient(ellipse, #000 16%, transparent 70%);
+}
+
+.ta-experience .ta-page-intro-inner h1 {
+  margin-top: 0.55rem;
+  max-width: 20ch;
+  font:
+    780 clamp(2.5rem, 4.65vw, 5rem) / 1.02 Raleway,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.ta-experience .ta-intro-accent {
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  font-style: italic;
+  color: inherit;
+}
+
+.ta-experience .ta-page-hero .ta-page-description {
+  max-width: 49ch;
+  margin-top: 0.9rem;
+  font-size: clamp(0.98rem, 1.18vw, 1.13rem);
+  line-height: 1.6;
+  color: var(--ta-ink);
+}
+
+.ta-page-intro-inner .label-eyebrow {
+  color: var(--ta-rust-strong);
+  font:
+    750 0.76rem / 1.5 Quicksand,
+    sans-serif;
+  letter-spacing: 0.09em;
+}
+
+.ta-page-back {
+  margin-bottom: 0.6rem;
+}
+
+.ta-page-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ta-page-intro-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: var(--ta-beige);
+}
+
+.ta-page-intro-photo img {
+  width: 100%;
+  height: clamp(14rem, 30vw, 27rem);
+  object-fit: cover;
+}
+
+.ta-page-intro-photo figcaption {
+  padding: 0.4rem 0.7rem;
+  background: var(--ta-white);
+  font-size: 0.78rem;
+}
+
+.ta-experience :is(.projects-index, .guide-index, .guide-body, .project-story, .next-guides) {
+  width: min(100% - clamp(2rem, 7vw, 8rem), 86rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3rem) 0;
+}
+
+.ta-experience .project-grid {
+  gap: clamp(0.9rem, 2.4vw, 2rem);
+}
+
+.ta-experience .project-grid > div:first-child {
+  grid-column: auto;
+}
+
+.ta-experience .project-grid .project-photo {
+  aspect-ratio: 16 / 10;
+}
+
+.ta-experience :is(.project-tile, .guide-index-item) {
+  display: block;
+  overflow: clip;
+  border: 1px solid var(--ta-rule);
+  border-radius: 0.65rem;
+  background: var(--ta-white);
+  color: var(--ta-ink);
+}
+
+.ta-experience .guide-index-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  padding: 0;
+  gap: 0;
+}
+
+.ta-experience .guide-index {
+  display: grid;
+  gap: clamp(0.85rem, 2vw, 1.5rem);
+}
+
+.guide-index-item > .image-reveal {
+  align-self: stretch;
+  min-height: 100%;
+}
+
+.guide-index-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ta-experience :is(.project-caption, .guide-index-copy) {
+  padding: clamp(0.9rem, 2.3vw, 1.65rem);
+}
+
+.ta-experience
+  :is(
+    .project-caption,
+    .guide-index-copy,
+    .guide-chapter,
+    .ta-story-chapters,
+    .ta-story-values,
+    .ta-story-workshop
+  )
+  h2 {
+  font-family: Raleway, sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.ta-experience
+  :is(
+    .content-note,
+    .guide-disclaimer,
+    .guide-scheme,
+    .project-facts,
+    .ta-bag-summary,
+    .ta-bag-empty
+  ) {
+  border: 1px solid var(--ta-rule);
+  border-radius: 0.6rem;
+  background: #efe6d7;
+}
+
+.ta-experience .guide-disclaimer {
+  padding: 1rem;
+}
+
+.ta-experience .ta-bag-empty {
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-bottom: 1rem;
+  background: var(--ta-white);
+}
+
+.ta-experience .ta-shopping-layout {
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+}
+
+.ta-experience .ta-story-workshop {
+  background: var(--ta-beige);
+}
+
+.ta-contact-content {
+  max-width: 58rem;
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+}
+
+.ta-contact-form,
+.ta-contact-content .ta-enquiry-preview {
+  border: 1px solid var(--ta-rule);
+  border-radius: 0.65rem;
+  background: var(--ta-white);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.ta-contact-form :is(input, select, textarea) {
+  min-height: 44px;
+  border-radius: 0.35rem;
+  font:
+    500 1rem / 1.55 Quicksand,
+    sans-serif;
+}
+
+.ta-contact-form .label-mono {
+  font:
+    700 0.87rem / 1.5 Quicksand,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ta-ink);
+}
+
+.ta-experience
+  :is(
+    .ta-contact-form,
+    .ta-contact-content,
+    .ta-shopping-layout,
+    .guide-body,
+    .project-story,
+    .ta-story-values,
+    .ta-coverage
+  )
+  :is(.ta-button, .action-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  padding: 0.65rem 1.25rem;
+  color: var(--ta-ink);
+  background: #f3a228;
+  font:
+    700 0.92rem / 1.4 Quicksand,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.ta-experience
+  :is(
+    .ta-contact-form,
+    .ta-contact-content,
+    .ta-shopping-layout,
+    .guide-body,
+    .project-story,
+    .ta-story-values,
+    .ta-coverage
+  )
+  :is(.ta-button, .action-button):hover:not(:disabled) {
+  color: var(--ta-white);
+  background: var(--ta-ink);
+}
+
+.ta-experience .filter-line button {
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--ta-rule);
+  border-radius: 100px;
+  font:
+    700 0.9rem / 1.4 Quicksand,
+    sans-serif;
+  letter-spacing: 0;
+}
+
+.ta-experience .filter-line button[aria-pressed="true"] {
+  border-color: var(--ta-ink);
+  background: var(--ta-ink);
+  color: var(--ta-white);
+}
+
+.ta-experience .filter-line {
+  border-bottom: 0;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.ta-experience
+  :is(
+    .ta-page-hero,
+    .ta-contact-content,
+    .guide-index,
+    .projects-index,
+    .guide-body,
+    .project-story,
+    .ta-shopping-layout
+  )
+  :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ta-ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .ta-page-hero[data-layout="photo"] .ta-page-intro-shell,
+  .ta-experience .guide-index-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ta-page-intro-photo img {
+    height: clamp(11rem, 55vw, 20rem);
+  }
+
+  .ta-experience .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

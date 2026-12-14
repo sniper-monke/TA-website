@@ -8,13 +8,24 @@ vi.mock("@tanstack/react-router", () => ({
     to,
     children,
     search,
+    params,
     ...props
   }: {
     to: string;
     children: ReactNode;
     search?: { family?: string };
+    params?: { family: string };
   }) => (
-    <a href={search?.family ? `${to}?family=${search.family}` : to} {...props}>
+    <a
+      href={
+        search?.family
+          ? `${to}?family=${search.family}`
+          : params
+            ? to.replace("$family", params.family)
+            : to
+      }
+      {...props}
+    >
       {children}
     </a>
   ),
@@ -47,11 +58,12 @@ describe("Mobile navigation", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     const menu = screen.getByRole("navigation", { name: "Mobile" });
     fireEvent.click(within(menu).getByText("Products", { exact: true }));
-    expect(within(menu).getByRole("link", { name: "Shop all products" })).toHaveAttribute(
+    expect(within(menu).getByRole("link", { name: "Explore Our Products" })).toHaveAttribute(
       "aria-current",
       "page",
     );
     const category = within(menu).getByRole("link", { name: "Diffusers" });
+    expect(category).toHaveAttribute("href", "/collections/diffusion");
     category.addEventListener("click", (event) => event.preventDefault());
     fireEvent.click(category);
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());

@@ -42,19 +42,31 @@ type RawProduct = {
   handle: string;
   title: string;
   description: string;
+  availableForSale?: boolean;
+  seo?: { title: string | null; description: string | null };
   tags: string[];
   priceRange: { minVariantPrice: { amount: string; currencyCode: string } };
   images: { nodes: { url: string }[] };
   collections: { nodes: { handle: string; title: string }[] };
-  options: { name: string; values: string[] }[];
+  options: {
+    name: string;
+    values: string[];
+    optionValues?: {
+      name: string;
+      swatch: {
+        color: string | null;
+        image: { previewImage: { url: string } | null } | null;
+      } | null;
+    }[];
+  }[];
   metafields: ({ key: string; value: string } | null)[];
   variants?: Connection<StoreVariant>;
 };
-const productFields = `handle title description tags
+const productFields = `handle title description tags availableForSale seo { title description }
   priceRange { minVariantPrice { amount currencyCode } }
   images(first: 12) { nodes { url } }
   collections(first: 50) { nodes { handle title } }
-  options { name values }
+  options { name values optionValues { name swatch { color image { previewImage { url } } } } }
   metafields(identifiers: [
     {namespace: "custom", key: "dimensions"},
     {namespace: "custom", key: "material"},
@@ -62,7 +74,7 @@ const productFields = `handle title description tags
     {namespace: "custom", key: "specifications"},
     {namespace: "custom", key: "downloads"}
   ]) { key value }`;
-const variantFields = `id title availableForSale price { amount currencyCode }
+const variantFields = `id title sku availableForSale price { amount currencyCode }
   selectedOptions { name value } image { url altText }`;
 
 const downloadSchema = z.array(
@@ -101,7 +113,23 @@ function normalize(p: RawProduct): StoreProduct {
     featured: p.tags.includes("featured"),
     sample: false,
     source: "shopify",
-    options: p.options,
+    ...(p.availableForSale !== undefined && { availableForSale: p.availableForSale }),
+    ...(p.seo && { seo: p.seo }),
+    options: p.options.map(({ name, values, optionValues }) => ({
+      name,
+      values,
+      ...(optionValues && {
+        swatches: Object.fromEntries(
+          optionValues.flatMap(({ name: value, swatch }) => {
+            const image = swatch?.image?.previewImage?.url;
+            const color = swatch?.color;
+            return color || image
+              ? [[value, { ...(color && { color }), ...(image && { image }) }]]
+              : [];
+          }),
+        ),
+      }),
+    })),
     variants: p.variants?.nodes || [],
     specifications: jsonField(fields["specifications"], specificationSchema, []),
     downloads: jsonField(fields["downloads"], downloadSchema, []),

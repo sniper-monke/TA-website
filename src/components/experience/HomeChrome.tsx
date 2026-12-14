@@ -1,7 +1,5 @@
-import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Pause, Play, Youtube } from "lucide-react";
-import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
+import { Facebook, Instagram, Youtube } from "lucide-react";
 import { expertAdvice, timberStore } from "./home-content";
 
 const announcements = [
@@ -19,21 +17,6 @@ const socials = [
 ];
 
 export function HomeMarquee() {
-  const reduced = useReducedMotionPreference();
-  const [slide, setSlide] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const announcement = announcements[slide] ?? announcements[0]!;
-
-  useEffect(() => {
-    if (!playing || reduced || hovered || focused) return;
-    const timer = window.setInterval(() => {
-      setSlide((current) => (current + 1) % announcements.length);
-    }, 7000);
-    return () => window.clearInterval(timer);
-  }, [playing, reduced, hovered, focused]);
-
   return (
     <div className="timber-home timber-home-marquee">
       <nav className="timber-home-socials" aria-label="Social media">
@@ -43,41 +26,12 @@ export function HomeMarquee() {
           </a>
         ))}
       </nav>
-      <div
-        className="timber-home-promotion"
-        onPointerEnter={() => setHovered(true)}
-        onPointerLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-        aria-live={reduced || !playing ? "polite" : "off"}
-      >
-        <a href={announcement.href}>
-          <span key={slide}>{announcement.text}</span>
-        </a>
-      </div>
-      <div className="timber-home-promo-controls">
-        <button
-          type="button"
-          onClick={() => setSlide((slide + 1) % announcements.length)}
-          aria-label="Next announcement"
-        >
-          <span aria-hidden="true">
-            {slide + 1}/{announcements.length}
-          </span>
-        </button>
-        {!reduced && (
-          <button
-            type="button"
-            onClick={() => setPlaying(!playing)}
-            aria-label={playing ? "Pause announcements" : "Play announcements"}
-          >
-            {playing ? (
-              <Pause size={15} aria-hidden="true" />
-            ) : (
-              <Play size={15} aria-hidden="true" />
-            )}
-          </button>
-        )}
+      <div className="timber-home-promotion">
+        {announcements.map((announcement) => (
+          <a key={announcement.href} href={announcement.href}>
+            {announcement.text}
+          </a>
+        ))}
       </div>
     </div>
   );

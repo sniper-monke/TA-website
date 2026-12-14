@@ -894,3 +894,312 @@ body:has(.ta-product-zoom) .fixed.inset-0 {
     transition: none;
   }
 }
+
+.ta-product-thickness,
+.ta-product-pack-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.8rem;
+  margin-block: 0.8rem;
+  font-size: 0.88rem;
+}
+
+.ta-product-thickness a {
+  display: grid;
+  place-items: center;
+  min-width: 3.3rem;
+  min-height: 44px;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--ta-rule);
+}
+
+.ta-product-thickness a[aria-current="page"] {
+  background: #153a54;
+  color: #fffdf9;
+}
+
+.ta-product-pack-details {
+  display: grid;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--ta-rule);
+  background: #f0ebe3;
+}
+
+.ta-product-pack-details div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.8rem;
+}
+
+.ta-product-pack-details dd {
+  font-weight: 650;
+}
+
+.ta-product-swatches > button.ta-product-colour-button {
+  position: relative;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 50%;
+}
+
+.ta-product-colour-button .ta-product-swatch {
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+}
+
+.ta-product-colour-button .ta-product-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.45);
+}
+
+.ta-product-swatches > .ta-product-colour-button[aria-pressed="true"] {
+  border: 2px solid #153a54;
+}
+
+.ta-product-swatch-name {
+  position: absolute;
+  z-index: 3;
+  inset: auto auto calc(100% + 3px) 0;
+  display: none;
+  padding: 0.25rem 0.45rem;
+  color: #fffdf9;
+  background: #153a54;
+  white-space: nowrap;
+  border-radius: 0.2rem;
+}
+
+.ta-product-colour-button:is(:hover, :focus-visible) .ta-product-swatch-name {
+  display: block;
+}
+
+.ta-product-page[data-product-handle="timberslat-panels"] .ta-product-purpose {
+  color: #282828;
+}
+
+.ta-product-total {
+  margin-top: 0.65rem;
+  font-weight: 700;
+}
+
+.ta-slat-applications > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.ta-slat-applications figure {
+  overflow: hidden;
+  border: 1px solid var(--ta-rule);
+  background: #f0ebe3;
+}
+
+.ta-slat-applications img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.ta-slat-applications figure:last-child img {
+  object-fit: contain;
+  background: #fff;
+}
+
+.ta-slat-applications figcaption {
+  padding: 0.75rem;
+}
+
+.ta-slat-applications h3 {
+  font-weight: 700;
+}
+
+@media (max-width: 680px) {
+  .ta-slat-applications > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ta-spec-photo {
+  margin-bottom: 0.9rem;
+}
+
+.ta-spec-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.ta-spec-photo figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+
+/* Constrain thumbnails to the gallery and keep the selected offer together. */
+.ta-product-gallery {
+  --gallery-frame: clamp(22rem, 42vw, 36rem);
+  align-items: start;
+}
+
+.ta-product-gallery .ta-product-thumbnails {
+  max-height: var(--gallery-frame);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.ta-product-gallery .ta-product-main-photo {
+  height: var(--gallery-frame);
+  min-height: 0;
+  border: 1px solid var(--ta-rule);
+  border-radius: var(--ta-card-radius);
+  background: #efe8db;
+}
+
+.ta-product-main-photo > img {
+  padding: 0.45rem;
+}
+
+.ta-product-gallery .ta-product-thumbnails > button {
+  border: 1px solid var(--ta-rule);
+  border-radius: var(--ta-media-radius);
+  overflow: hidden;
+  background: var(--ta-white);
+}
+
+.ta-product-gallery .ta-product-thumbnails button[aria-pressed="true"] {
+  border: 2px solid var(--ta-focus);
+}
+
+.ta-product-gallery-tools button {
+  min-width: 44px;
+  min-height: 44px;
+  background: #fffdf9;
+  color: var(--ta-ink);
+  border: 1px solid var(--ta-rule);
+}
+
+.ta-product-photo-note {
+  color: var(--ta-ink);
+  background: #fffdf9;
+  border: 1px solid var(--ta-rule);
+  border-radius: 100px;
+  font-weight: 650;
+}
+
+.ta-experience .ta-product-purchase h1 {
+  font-size: clamp(2rem, 3.6vw, 3.75rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.ta-product-purchase .ta-product-pricing {
+  align-items: baseline;
+  gap: 0.45rem 0.65rem;
+}
+
+.ta-product-purchase .ta-product-pricing > p {
+  font-weight: 750;
+}
+
+.ta-product-pack-details {
+  background: #f2eadc;
+  border-radius: var(--ta-media-radius);
+  margin-block: 0.75rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.ta-product-option-buttons > button,
+.ta-product-thickness a,
+.ta-product-quantity {
+  border-radius: var(--ta-control-radius);
+}
+
+.ta-product-option-buttons > button[aria-pressed="true"] {
+  border-color: var(--ta-focus);
+  box-shadow: inset 0 0 0 1px var(--ta-focus);
+  background: #e6eee9;
+}
+
+.ta-product-colour-button .ta-product-swatch {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  background: #eae3d5;
+}
+
+.ta-product-swatch-initial {
+  font-size: 0.68rem;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.ta-product-colour-button .ta-product-swatch img {
+  position: absolute;
+  inset: 0;
+  background: #fffdf9;
+}
+
+.ta-product-colour-button
+  .ta-product-swatch
+  img:is([hidden], [src="/images/image-unavailable.svg"]) {
+  display: none;
+}
+
+.ta-product-purchase .ta-product-add {
+  border-radius: 100px;
+}
+
+.ta-product-purchase .ta-product-add:not(:disabled) {
+  color: var(--ta-ink);
+  background: var(--ta-action);
+}
+
+.ta-product-purchase .ta-product-add:not(:disabled):hover {
+  color: var(--ta-white);
+  background: var(--ta-ink);
+}
+
+.ta-product-purchase .ta-product-add:disabled {
+  opacity: 1;
+  color: #4e5c60;
+  background: #e1ded6;
+}
+
+.ta-product-page :is(a, button, input):focus-visible {
+  outline: 2px solid var(--ta-focus);
+  outline-offset: 3px;
+}
+
+.ta-product-specification-section :is(.ta-product-spec-grid dl, .ta-product-downloads) {
+  padding: clamp(0.85rem, 2vw, 1.4rem);
+  border: 1px solid var(--ta-rule);
+  border-radius: var(--ta-card-radius);
+  background: var(--ta-white);
+}
+
+.ta-product-specification-section .ta-spec-photo img {
+  border-radius: var(--ta-media-radius);
+}
+
+@media (max-width: 760px) {
+  .ta-product-gallery {
+    --gallery-frame: clamp(16rem, 85vw, 29rem);
+  }
+
+  .ta-product-gallery .ta-product-thumbnails {
+    max-height: none;
+  }
+
+  .ta-product-purchase .ta-product-add {
+    min-height: 46px;
+  }
+}

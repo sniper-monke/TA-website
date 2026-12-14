@@ -20,6 +20,8 @@ export default defineConfig({
         "@tanstack/router-core/isServer",
         "@tanstack/router-core/ssr/client",
         "seroval",
+        "three",
+        "three/addons/controls/OrbitControls.js",
       ],
     },
   },
